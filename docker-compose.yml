@@ -1,1 +1,28 @@
-"" 
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: jobmatching-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: jobmatching
+      POSTGRES_USER: jobmatching
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobmatching -d jobmatching"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+ 

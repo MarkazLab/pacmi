@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: core-api
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/jobmatching}
+    username: ${DB_USERNAME:jobmatching}
+    password: ${DB_PASSWORD:Passer*123}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
