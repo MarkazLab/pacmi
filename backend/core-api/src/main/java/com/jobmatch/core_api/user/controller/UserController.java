@@ -1,6 +1,8 @@
 
 package com.jobmatch.core_api.user.controller;
 
+import com.jobmatch.core_api.user.dto.AuthResponse;
+import com.jobmatch.core_api.user.dto.LoginRequest;
 import com.jobmatch.core_api.user.dto.RegisterRequest;
 import com.jobmatch.core_api.user.dto.UserResponse;
 import com.jobmatch.core_api.user.service.UserService;
@@ -30,5 +32,11 @@ public class UserController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(
+        @Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(userService.login(request));
     }
 }

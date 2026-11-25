@@ -12,6 +12,7 @@ import com.jobmatch.core_api.user.repository.AppUserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+
 import java.util.UUID;
 
 @Service
@@ -92,4 +93,95 @@ public class CandidateService {
                 profile.getUpdatedAt()
         );
     }
+
+
+        @Transactional
+        public CandidateProfileResponse updateProfileByUserId(
+                UUID userId,
+                CandidateProfileRequest request) {
+
+        CandidateProfile profile = candidateProfileRepository
+                .findByUserId(userId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Profil candidat introuvable."
+                ));
+
+        profile.setHeadline(request.headline());
+        profile.setLocation(request.location());
+        profile.setProfessionalSummary(request.professionalSummary());
+        profile.setYearsOfExperience(request.yearsOfExperience());
+        profile.setLinkedinUrl(request.linkedinUrl());
+        profile.setPortfolioUrl(request.portfolioUrl());
+
+        CandidateProfile updatedProfile =
+                candidateProfileRepository.save(profile);
+
+        return new CandidateProfileResponse(
+                updatedProfile.getId(),
+                updatedProfile.getUser().getId(),
+                updatedProfile.getHeadline(),
+                updatedProfile.getLocation(),
+                updatedProfile.getProfessionalSummary(),
+                updatedProfile.getYearsOfExperience(),
+                updatedProfile.getLinkedinUrl(),
+                updatedProfile.getPortfolioUrl(),
+                updatedProfile.getCreatedAt(),
+                updatedProfile.getUpdatedAt()
+        );
+        }
+
+
+        @Transactional
+        public CandidateProfileResponse patchProfileByUserId(
+                UUID userId,
+                CandidateProfileRequest request) {
+
+        CandidateProfile profile = candidateProfileRepository
+                .findByUserId(userId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Profil candidat introuvable."
+                ));
+
+        if (request.headline() != null) {
+                profile.setHeadline(request.headline());
+        }
+
+        if (request.location() != null) {
+                profile.setLocation(request.location());
+        }
+
+        if (request.professionalSummary() != null) {
+                profile.setProfessionalSummary(request.professionalSummary());
+        }
+
+        if (request.yearsOfExperience() != null) {
+                profile.setYearsOfExperience(request.yearsOfExperience());
+        }
+
+        if (request.linkedinUrl() != null) {
+                profile.setLinkedinUrl(request.linkedinUrl());
+        }
+
+        if (request.portfolioUrl() != null) {
+                profile.setPortfolioUrl(request.portfolioUrl());
+        }
+
+        CandidateProfile updatedProfile =
+                candidateProfileRepository.save(profile);
+
+        return new CandidateProfileResponse(
+                updatedProfile.getId(),
+                updatedProfile.getUser().getId(),
+                updatedProfile.getHeadline(),
+                updatedProfile.getLocation(),
+                updatedProfile.getProfessionalSummary(),
+                updatedProfile.getYearsOfExperience(),
+                updatedProfile.getLinkedinUrl(),
+                updatedProfile.getPortfolioUrl(),
+                updatedProfile.getCreatedAt(),
+                updatedProfile.getUpdatedAt()
+        );
+        }
+
+
 }
